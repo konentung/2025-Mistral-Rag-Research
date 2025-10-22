@@ -1,0 +1,37 @@
+研究計畫：透過生成式AI控制遊戲內玩家行為
+一、	研究主題
+本研究旨在利用不同微調版本的生成式語言模型（如GPT agent），建立具備多樣行為導向與決策邏輯的NPC（Non-Player Characters）或遊戲代理角色，藉由這些AI Agent在遊戲世界中的互動並藉由他們執行任務設計，影響玩家行為與遊戲進程。
+二、	研究動機
+現在，數位遊戲都要求要有強調玩家的沉浸感以及開放式的互動體驗，但現在的遊戲都受限於預設好的腳本以及台詞，缺乏足夠的彈性，導致非大型廠牌的遊戲往往在推後僅能維持短期熱度。隨著生成式AI（Generative AI）與大型語言模型（Large Language Model）的發展，許多研究與開發者已嘗試將其應用於遊戲設計，例如生成角色對話、自動生成任務以及玩家行為預測等功能 [1]。本研究動機在於進一步探索這類AI能主動控制或誘導玩家行為下，並透過不同設定的AI Agent達成更有彈性的劇情進展與任務設計。同時，AI也能即時調整遊戲的難度與劇情，以維持玩家的參與度與沉浸感。除了蒐集玩家對於遊戲的評價指標外，本研究亦將著重於分析AI與玩家互動對遊戲平衡、玩家決策以及整體遊戲體驗所造成的影響 [2]。
+三、	研究背景
+生成式AI已廣泛應用於各類遊戲模組，如Minecraft的Auto-GPT任務生成模組、AI Dungeon的互動式敘事，以及角色扮演遊戲中的對話AI。研究顯示，這些應用能提升遊戲的可玩性與互動性，同時也面臨如「控制困難」、「無法預期反應」、「角色扁平化」等挑戰。
+另一方面，Agent-based modeling（代理人建模）在模擬經濟、群體行為甚至遊戲場景中皆已成為主流技術。本研究將結合上述兩大技術脈絡，導入多GPT agent 協作模式，模擬多種NPC角色，並透過回饋機制控制玩家行為，研究其有效性與可擴展性。
+四、	文獻探討
+4.1.	關於AI Agent的研究
+關於AI Agent在互動式環境中的類人行為，Park等人在研究中提出了Generative Agent的系統 [3]，目標是可以模擬人類的逼真行為，並對過去的經驗進行回憶與反思，調整每日的計畫。Ecoffet等人則是利用學習人類的遊戲操作行為讓AI Agent遊玩遊戲，結果發現AI在遊戲中的人類標準化得分（human-normalized score）超過 100% [4]。
+4.2.	關於遊戲流程控制的研究
+遊戲流程在RPG遊戲當中是一個至關重要的元素，劇情線以及遊玩的方式、流程以及故事的來源等等都可以影響到玩家對於遊戲的喜好。在RPGGO這家公司已經有遊戲與AI結合的引擎用於創作遊戲 [1]，但是還有一點要考慮，就是遊戲的難易度。在Christian的研究中有提到遊戲AI的設計焦點應從單純的遊戲機制，轉向對玩家體驗的最佳化 [2]，代表我們在設計含有AI的遊戲時，應當對玩家的程度進行比較，讓玩家在遊戲的過程中不會被過於困難的關卡卡住，也不會因為遊戲過於簡單而沒有任何成就感。
+五、	研究方法
+本研究方法將結合生成式AI、代理人建模（Agent-based Modeling）與玩家行為分析，建立一個新的多層次AI代理人互動控制架構（Multi-tier Generative Agent Interaction Framework），核心特色在於可動態影響玩家行為並調整遊戲流程。
+5.1.	建立多個AI Agent與其角色設定
+建立多個不同微調的AI Agent，分別在遊戲流程控制上扮演不同的角色，分成引導型Agnet、挑戰型Agent、合作型Agent等，在遊戲過程中能根據不同的Agent對應給玩家不同類型的回應
+5.2.	建置玩家行為偵測與預測模型
+透過遊戲內的事件追蹤（Event Logging）、玩家的操作軌跡等記錄用以訓練並建立玩家的遊玩行為模型，並根據此模型預測玩家的行為、偏好與挑戰的接受度。
+5.3.	設定動態遊戲任務與劇情生成
+Agent根據玩家行為分析的結果生成符合玩家傾向與遊戲平衡的任務與劇情。任務也不會只是線性的劇情，而是動態演化的任務，玩家行為越多樣則遊戲內容越豐富。與此同時，需要加入不同種Agent的協作機制，以避免玩家在遊戲中會受多方影像，增加不可預測性的互動行為。
+5.4.	即時控制系統
+設計一個控制迴路系統，根據玩家完成任務或做出決策後，系統立即分析結果，Agent調整遊戲的任務難度、NPC互動行為、劇情內容，誘導玩家嘗試新的劇情遊戲或與其他人協作完成任務。此系統可以研究AI如何影響玩家的決策，同時也不破會遊戲的樂趣與沉浸感。
+5.5.	實驗與評估
+選取一部分玩家進行測試，分組成有AI Agent控制的版本以及傳統的NPC遊戲，並根據玩家行為多樣性、遊戲玩程度、沉浸感問卷結果、任務的接受率以及玩家的互動模式進行分析比較，分析玩家對遊戲的偏好。
+ 
+圖 1 研究進行之流程圖
+六、	預期結果
+本研究的預期成果如下：
+建立多層次AI代理人互動控制框架（Multi-tier Generative Agent Interaction Framework），透過多個具備不同角色設定的AI Agent（如引導型、挑戰型、合作型），成功在遊戲中建構具彈性與動態回應的NPC系統。此框架將使遊戲能根據玩家行為即時調整劇情與任務，突破傳統固定腳本遊戲的限制。
+玩家在含有AI控制的遊戲版本中，預期會展現更高的沉浸感與參與度。AI Agent的即時回饋與動態任務能讓玩家感受到獨特的遊戲經驗，避免出現「玩法重複」、「劇情可預測」的疲勞問題。
+借助玩家行為偵測與預測模型，AI能在不破壞遊戲樂趣的前提下引導玩家嘗試不同的行動與決策。研究預期能驗證AI在任務設計與劇情生成上的干預，可以顯著增加玩家行為的多樣性，以及玩家會被設計良好的AI Agent誘導而打破慣性選擇，進而探索更多可能的遊戲路徑。
+七、	參考文獻
+[1] 	A. Lei Zhang B. Xuezheng Peng C. Shuyi Yang D. Feiyang Wang, "A Text-to-Game Engine for UGC-Based," arXiv, pp. 2-6, 11 7 2024. 
+[2] 	A. Christian Arzate Cruz, B. Jorge Adolfo Ramirez Uresti, "Player-centered game AI from a flow perspective: Towards a better," Entertainment Computing, pp. 12-17, 17 2 2017. 
+[3] 	A. Joon Sung Park, B. Joseph C. O’Brien, C. Carrie J. Cai, D. Meredith Ringel Morris, E. Percy Liang, F. Michael S. Bernstein, “Generative Agents Interactive Simulacra of Human Behavior,” arxiv, pp. 3-18, 6 8 2023. 
+[4] 	A. Adrià Puigdomènech Badia, B. Bilal Piot, C. Steven Kapturowski, D. Pablo Sprechmann, E. Alex Vitvitskyi, F. Daniel Guo, G. Charles Blundell, “Agent57 Outperforming the Atari Human Benchmark,” arxiv, 30 3 2020. 
