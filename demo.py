@@ -39,12 +39,22 @@ if __name__ == "__main__":
     paragraphs = parse_paragraph(doc)
     embeddings = cache_embeddings(doc, paragraphs)
 
-    prompt = input("您想問什麼問題？\n>>> ")
+    prompt = input("您想問什麼問題？\n>>> ").strip()
 
     while prompt.lower() != "bye":
+        if not prompt:
+            prompt = input(">>> ").strip()
+            continue
+
         prompt_embedding = ollama.embeddings(model="mistral", prompt=prompt)[
             "embedding"
         ]
+
+        if not prompt_embedding:
+            print("無法產生這個問題的向量，請換個說法再試一次。")
+            prompt = input(">>> ").strip()
+            continue
+
         similar_vectors = calc_similar_vectors(prompt_embedding, embeddings)[:3]
 
         system_prompt = (
@@ -61,4 +71,4 @@ if __name__ == "__main__":
         )
 
         print(response["message"]["content"])
-        prompt = input(">>> ")
+        prompt = input(">>> ").strip()
